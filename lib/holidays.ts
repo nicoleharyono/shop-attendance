@@ -5,6 +5,8 @@ export type IndonesianHoliday = {
   name: string;
 };
 
+const holidayExemptDates = new Set(["2026-12-25"]);
+
 function toDateKey(date: string) {
   return date.slice(0, 10);
 }
@@ -19,6 +21,7 @@ export function getIndonesianHolidays(year: number): IndonesianHoliday[] {
   const byDate = new Map<string, IndonesianHoliday>();
   for (const holiday of holidays.getHolidays(year, "id")) {
     const date = toDateKey(holiday.date);
+    if (holidayExemptDates.has(date)) continue;
     if (!byDate.has(date)) {
       byDate.set(date, { date, name: holiday.name });
     }
